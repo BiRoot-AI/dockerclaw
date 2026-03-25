@@ -1,0 +1,57 @@
+{
+  "filesystem": {
+    "exclusive": [
+      {
+        "path": "/mnt/google_drive",
+        "kind": "mountpoint"
+      },
+      {
+        "path": "/workspace/GoogleDrive",
+        "kind": "symlink"
+      }
+    ],
+    "managed": [
+      {
+        "path": "agents/<name>/workspace/.openclaw/google-drive.json",
+        "kind": "status_file"
+      },
+      {
+        "path": "agents/<name>/workspace/.openclaw/google-drive-remotes.json",
+        "kind": "status_file"
+      },
+      {
+        "path": "agents/<name>/data/home/openclaw/.config/rclone/rclone.conf",
+        "kind": "config_file"
+      }
+    ]
+  },
+  "env": {
+    "owned": [
+      "OPENCLAW_GOOGLE_DRIVE_ENABLE",
+      "OPENCLAW_GOOGLE_DRIVE_PATH",
+      "OPENCLAW_GOOGLE_DRIVE_REMOTE",
+      "OPENCLAW_GOOGLE_DRIVE_MODE",
+      "OPENCLAW_RCLONE_AUTH_PORT",
+      "OPENCLAW_RCLONE_AUTH_PROXY_PORT",
+      "OPENCLAW_RCLONE_AUTH_HOST_PORT"
+    ]
+  },
+  "ports": {
+    "reserved": [
+      {
+        "container": 53683,
+        "purpose": "oauth_callback_proxy"
+      }
+    ]
+  },
+  "devices": {
+    "required": [
+      "/dev/fuse"
+    ]
+  },
+  "capabilities": {
+    "required": [
+      "SYS_ADMIN"
+    ]
+  }
+}

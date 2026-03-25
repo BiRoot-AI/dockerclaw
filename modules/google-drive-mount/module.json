@@ -1,0 +1,20 @@
+{
+  "name": "google-drive-mount",
+  "version": 1,
+  "kind": "module",
+  "summary": "Stream-mount selected Google Drive roots into the container",
+  "description": "Provides Google Drive OAuth management, selected-root composition, and runtime rclone mount wiring for DockerClaw agents.",
+  "owners": ["dockerclaw"],
+  "dependencies": {
+    "required": [],
+    "optional": []
+  },
+  "compatibility": {
+    "os_families": ["linux"],
+    "base_families": ["dockerfile-current", "dockerfile-minimum"],
+    "distros": ["debian-bookworm"],
+    "version_ranges": [">=12"]
+  },
+  "compatible_with": ["*"],
+  "incompatible_with": []
+}

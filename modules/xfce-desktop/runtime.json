@@ -1,0 +1,71 @@
+{
+  "build": {
+    "apt": [
+      "chromium",
+      "dbus-x11",
+      "mesa-utils",
+      "novnc",
+      "websockify",
+      "xfce4",
+      "xfce4-goodies",
+      "xfce4-terminal",
+      "x11vnc",
+      "xterm",
+      "xvfb"
+    ],
+    "copy_into_image": [
+      {
+        "from": "modules/xfce-desktop/bootstrap.sh",
+        "to": "/app/modules/xfce-desktop/bootstrap.sh"
+      }
+    ]
+  },
+  "compose": {
+    "cap_add": [],
+    "devices": [],
+    "security_opt": [],
+    "environment": {
+      "OPENCLAW_NOVNC_PORT": "6080",
+      "OPENCLAW_VNC_PORT": "5900"
+    }
+  },
+  "inputs": {
+    "required": {},
+    "optional": {
+      "novnc_port": {
+        "type": "integer",
+        "default": 6080,
+        "maps_to": "OPENCLAW_NOVNC_PORT"
+      },
+      "vnc_port": {
+        "type": "integer",
+        "default": 5900,
+        "maps_to": "OPENCLAW_VNC_PORT"
+      }
+    }
+  },
+  "bootstrap": {
+    "hook_name": "xfce-desktop",
+    "phase": "runtime-start",
+    "script": "bootstrap.sh",
+    "idempotent": true
+  },
+  "management": {
+    "helper_scripts": [],
+    "reconfigurable": false,
+    "restart_required_after_change": true
+  },
+  "status": {
+    "files": [
+      "agents/<name>/workspace/.openclaw/desktop.json"
+    ],
+    "states": [
+      "active",
+      "failed"
+    ],
+    "shared_state_map": {
+      "active": "active",
+      "failed": "failed"
+    }
+  }
+}

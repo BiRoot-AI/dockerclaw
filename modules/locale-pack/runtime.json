@@ -1,0 +1,85 @@
+{
+  "build": {
+    "apt": [
+      "locales",
+      "fonts-noto-cjk",
+      "fonts-liberation"
+    ],
+    "copy_into_image": [
+      {
+        "from": "modules/locale-pack/bootstrap.sh",
+        "to": "/app/modules/locale-pack/bootstrap.sh"
+      }
+    ]
+  },
+  "compose": {
+    "cap_add": [],
+    "devices": [],
+    "security_opt": [],
+    "environment": {
+      "OPENCLAW_LOCALE": "zh_CN.UTF-8",
+      "OPENCLAW_LANGUAGE": "zh_CN:zh",
+      "OPENCLAW_LC_ALL": "zh_CN.UTF-8",
+      "OPENCLAW_LC_MESSAGES": "zh_CN.UTF-8",
+      "OPENCLAW_LOCALE_TIMEZONE": "Asia/Shanghai",
+      "OPENCLAW_FONTS_PROFILE": "cjk"
+    }
+  },
+  "inputs": {
+    "required": {},
+    "optional": {
+      "locale": {
+        "type": "string",
+        "default": "zh_CN.UTF-8",
+        "maps_to": "OPENCLAW_LOCALE"
+      },
+      "language": {
+        "type": "string",
+        "default": "zh_CN:zh",
+        "maps_to": "OPENCLAW_LANGUAGE"
+      },
+      "lc_all": {
+        "type": "string",
+        "default": "zh_CN.UTF-8",
+        "maps_to": "OPENCLAW_LC_ALL"
+      },
+      "lc_messages": {
+        "type": "string",
+        "default": "zh_CN.UTF-8",
+        "maps_to": "OPENCLAW_LC_MESSAGES"
+      },
+      "timezone": {
+        "type": "string",
+        "default": "Asia/Shanghai",
+        "maps_to": "OPENCLAW_LOCALE_TIMEZONE"
+      },
+      "fonts_profile": {
+        "type": "string",
+        "default": "cjk",
+        "maps_to": "OPENCLAW_FONTS_PROFILE"
+      }
+    }
+  },
+  "bootstrap": {
+    "hook_name": "locale-pack",
+    "phase": "runtime-start",
+    "script": "bootstrap.sh",
+    "idempotent": true
+  },
+  "management": {
+    "helper_scripts": [],
+    "reconfigurable": true,
+    "restart_required_after_change": true
+  },
+  "status": {
+    "files": [
+      "agents/<name>/workspace/.openclaw/locale.json"
+    ],
+    "states": [
+      "active"
+    ],
+    "shared_state_map": {
+      "active": "active"
+    }
+  }
+}

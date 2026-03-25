@@ -1,0 +1,18 @@
+{
+  "filesystem": {
+    "exclusive": [],
+    "managed": []
+  },
+  "env": {
+    "owned": []
+  },
+  "ports": {
+    "reserved": []
+  },
+  "devices": {
+    "required": []
+  },
+  "capabilities": {
+    "required": []
+  }
+}

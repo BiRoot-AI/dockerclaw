@@ -1,0 +1,49 @@
+{
+  "filesystem": {
+    "exclusive": [],
+    "managed": [
+      {
+        "path": "/tmp/xvfb.log",
+        "kind": "log_file"
+      },
+      {
+        "path": "/tmp/x11vnc.log",
+        "kind": "log_file"
+      },
+      {
+        "path": "/tmp/novnc.log",
+        "kind": "log_file"
+      },
+      {
+        "path": "/tmp/dbus.log",
+        "kind": "log_file"
+      }
+    ]
+  },
+  "env": {
+    "owned": [
+      "DISPLAY",
+      "DBUS_SESSION_BUS_ADDRESS",
+      "OPENCLAW_NOVNC_PORT",
+      "OPENCLAW_VNC_PORT"
+    ]
+  },
+  "ports": {
+    "reserved": [
+      {
+        "container": 6080,
+        "purpose": "novnc"
+      },
+      {
+        "container": 5900,
+        "purpose": "vnc"
+      }
+    ]
+  },
+  "devices": {
+    "required": []
+  },
+  "capabilities": {
+    "required": []
+  }
+}

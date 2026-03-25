@@ -1,0 +1,31 @@
+{
+  "build": {
+    "apt": [],
+    "copy_into_image": []
+  },
+  "compose": {
+    "cap_add": [],
+    "devices": [],
+    "security_opt": [],
+    "environment": {}
+  },
+  "inputs": {
+    "required": {},
+    "optional": {}
+  },
+  "bootstrap": {
+    "hook_name": "template-module",
+    "phase": "runtime-start",
+    "script": "bootstrap.sh",
+    "idempotent": true
+  },
+  "management": {
+    "helper_scripts": [],
+    "reconfigurable": false,
+    "restart_required_after_change": false
+  },
+  "status": {
+    "files": [],
+    "states": []
+  }
+}

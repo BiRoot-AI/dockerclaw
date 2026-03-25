@@ -1,0 +1,80 @@
+{
+  "build": {
+    "apt": [
+      "fuse3",
+      "rclone"
+    ],
+    "copy_into_image": [
+      {
+        "from": "modules/google-drive-mount/bootstrap.sh",
+        "to": "/app/modules/google-drive-mount/bootstrap.sh"
+      }
+    ]
+  },
+  "compose": {
+    "cap_add": [
+      "SYS_ADMIN"
+    ],
+    "devices": [
+      "/dev/fuse:/dev/fuse"
+    ],
+    "security_opt": [
+      "apparmor:unconfined"
+    ],
+    "environment": {
+      "OPENCLAW_GOOGLE_DRIVE_ENABLE": "1",
+      "OPENCLAW_GOOGLE_DRIVE_PATH": "/mnt/google_drive",
+      "OPENCLAW_GOOGLE_DRIVE_REMOTE": "gdrive_all:",
+      "OPENCLAW_GOOGLE_DRIVE_MODE": "mount"
+    }
+  },
+  "inputs": {
+    "required": {},
+    "optional": {
+      "mount_path": {
+        "type": "string",
+        "default": "/mnt/google_drive",
+        "maps_to": "OPENCLAW_GOOGLE_DRIVE_PATH"
+      },
+      "workspace_link": {
+        "type": "string",
+        "default": "/workspace/GoogleDrive"
+      }
+    }
+  },
+  "bootstrap": {
+    "hook_name": "google-drive-mount",
+    "phase": "runtime-start",
+    "script": "bootstrap.sh",
+    "idempotent": true
+  },
+  "management": {
+    "helper_scripts": [
+      "scripts/google-drive-auth.sh"
+    ],
+    "reconfigurable": true,
+    "restart_required_after_change": true
+  },
+  "status": {
+    "files": [
+      "agents/<name>/workspace/.openclaw/google-drive.json",
+      "agents/<name>/workspace/.openclaw/google-drive-remotes.json"
+    ],
+    "states": [
+      "disabled",
+      "needs_auth",
+      "auth_error",
+      "mount_unavailable",
+      "mount_failed",
+      "mounted"
+    ],
+    "shared_state_map": {
+      "disabled": "disabled",
+      "needs_auth": "waiting_prereq",
+      "auth_error": "failed",
+      "mount_unavailable": "waiting_prereq",
+      "mount_failed": "failed",
+      "mounted": "active"
+    }
+  }
+}

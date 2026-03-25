@@ -1,0 +1,35 @@
+{
+  "filesystem": {
+    "exclusive": [],
+    "managed": [
+      {
+        "path": "agents/<name>/workspace/.openclaw/locale.json",
+        "kind": "status_file"
+      }
+    ]
+  },
+  "env": {
+    "owned": [
+      "LANG",
+      "LANGUAGE",
+      "LC_ALL",
+      "LC_MESSAGES",
+      "TZ",
+      "OPENCLAW_LOCALE",
+      "OPENCLAW_LANGUAGE",
+      "OPENCLAW_LC_ALL",
+      "OPENCLAW_LC_MESSAGES",
+      "OPENCLAW_LOCALE_TIMEZONE",
+      "OPENCLAW_FONTS_PROFILE"
+    ]
+  },
+  "ports": {
+    "reserved": []
+  },
+  "devices": {
+    "required": []
+  },
+  "capabilities": {
+    "required": []
+  }
+}

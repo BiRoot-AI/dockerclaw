@@ -1,0 +1,16 @@
+.env
+.DS_Store
+01-Tasks/
+05-Logs/
+5-Logs/
+data/
+workspaces/
+host-bridge/
+host-bridge/node_modules/
+*.log
+.ruff_cache/
+agents/*
+!agents/.gitkeep
+build/
+Dockerfile.generated
+agent-access.md

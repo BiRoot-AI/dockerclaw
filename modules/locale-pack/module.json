@@ -1,0 +1,20 @@
+{
+  "name": "locale-pack",
+  "version": 1,
+  "kind": "module",
+  "summary": "Provide configurable locale and font support",
+  "description": "Installs locale packages and fonts, then applies a configurable language environment for DockerClaw agents.",
+  "owners": ["dockerclaw"],
+  "dependencies": {
+    "required": [],
+    "optional": []
+  },
+  "compatibility": {
+    "os_families": ["linux"],
+    "base_families": ["dockerfile-current", "dockerfile-minimum"],
+    "distros": ["debian-bookworm"],
+    "version_ranges": [">=12"]
+  },
+  "compatible_with": ["*"],
+  "incompatible_with": []
+}

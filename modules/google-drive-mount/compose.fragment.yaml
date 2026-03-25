@@ -1,0 +1,13 @@
+services:
+  <agent>:
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+    security_opt:
+      - apparmor:unconfined
+    environment:
+      OPENCLAW_GOOGLE_DRIVE_ENABLE: "1"
+      OPENCLAW_GOOGLE_DRIVE_PATH: /mnt/google_drive
+      OPENCLAW_GOOGLE_DRIVE_REMOTE: "gdrive_all:"
+      OPENCLAW_GOOGLE_DRIVE_MODE: mount

@@ -1,0 +1,20 @@
+{
+  "name": "template-module",
+  "version": 1,
+  "kind": "module",
+  "summary": "Template DockerClaw module",
+  "description": "Starting point for new DockerClaw infrastructure modules.",
+  "owners": ["dockerclaw"],
+  "dependencies": {
+    "required": [],
+    "optional": []
+  },
+  "compatibility": {
+    "os_families": ["linux"],
+    "base_families": ["dockerfile-current", "dockerfile-minimum"],
+    "distros": ["debian-bookworm"],
+    "version_ranges": [">=12"]
+  },
+  "compatible_with": ["*"],
+  "incompatible_with": []
+}

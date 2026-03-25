@@ -1,0 +1,20 @@
+{
+  "name": "xfce-desktop",
+  "version": 1,
+  "kind": "module",
+  "summary": "Provide XFCE desktop, Xvfb, VNC, and noVNC runtime",
+  "description": "Starts the graphical desktop stack required for browser automation and remote desktop access in DockerClaw agents.",
+  "owners": ["dockerclaw"],
+  "dependencies": {
+    "required": [],
+    "optional": []
+  },
+  "compatibility": {
+    "os_families": ["linux"],
+    "base_families": ["dockerfile-current", "dockerfile-minimum"],
+    "distros": ["debian-bookworm"],
+    "version_ranges": [">=12"]
+  },
+  "compatible_with": ["*"],
+  "incompatible_with": []
+}

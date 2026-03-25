@@ -1,0 +1,25 @@
+{
+  "agent": "example-agent",
+  "version": 1,
+  "target": {
+    "os_family": "linux",
+    "base_family": "dockerfile-minimum",
+    "distro": "debian-bookworm",
+    "version": "12"
+  },
+  "modules": [
+    "template-module"
+  ],
+  "resources": {
+    "filesystem": {},
+    "env": {},
+    "ports": {}
+  },
+  "runtime": {
+    "environment": {},
+    "bootstrap_order": [
+      "template-module"
+    ]
+  },
+  "generated_at": "1970-01-01T00:00:00Z"
+}
