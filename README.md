@@ -3,6 +3,9 @@
 <p align="center">
   The OS-level harness framework for OpenClaw.
 </p>
+<p align="center">
+  面向 OpenClaw 的系统层级承载框架（OS harness）。
+</p>
 
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>
